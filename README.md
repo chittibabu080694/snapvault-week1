@@ -37,3 +37,24 @@ Browser (index.html on S3)
    │ ◀── 2. Presigned PUT URL (expires in 5 min) ──────────────────┘
    │
    └── 3. PUT <file> ────────▶ Private S3 Bucket (snapvault-uploads-chitti/uploads/)
+
+What Was Built
+Week 1 — Safe AWS Setup & Static Gallery
+Secured the AWS account with MFA on root and switched to an MFA-protected IAM user (admin-dev) in ap-south-1 (Mumbai).
+
+Configured an AWS Budgets alert with email notifications to monitor costs.
+
+Hosted a responsive photo gallery (index.html, photos.json, photos/) on Amazon S3 Static Website Hosting with a lightbox viewer.
+
+Deployed files to S3 using AWS CloudShell / CLI (aws s3 sync).
+
+Week 2 — Direct Uploads with Presigned URLs & Lambda
+Private Uploads Bucket: Created snapvault-uploads-chitti with Block all public access enabled and a strict CORS rule allowing PUT requests from the gallery origin.
+
+AWS Lambda (get-upload-url): Wrote a Python 3.12 function using boto3 and the UPLOAD_BUCKET environment variable to generate unique, short-lived presigned put_object URLs under uploads/<uuid>.<ext>.
+
+Least-Privilege IAM: Attached an inline policy granting the Lambda execution role only s3:PutObject access to the uploads bucket.
+
+Amazon API Gateway (HTTP API): Configured POST /upload-url with CORS enabled to connect the frontend to Lambda.
+
+Frontend Uploader: Added a file picker and uploadPhoto() JavaScript workflow in index.html to request a presigned URL and upload images directly to S3 via PUT
