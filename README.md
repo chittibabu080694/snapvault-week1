@@ -18,3 +18,22 @@ A static photo gallery web application hosted on **Amazon S3** as part of the **
 - **AWS CLI / CloudShell Deployment:** Uploaded and synced project files directly to S3 using:
   ```bash
   aws s3 sync . s3://snapvault-gallery-cb-2026 --exclude ".git/*" --exclude "README.md"
+
+
+# SnapVault — Cloud Photo Gallery (Week 1 & Week 2)
+
+A serverless photo gallery and direct-to-S3 upload web application built as part of the **SkillMe Cloud & AWS Internship**.
+
+## Live Demo
+- **S3 Static Website:** http://snapvault-gallery-cb-2026.s3-website.ap-south-1.amazonaws.com
+- **API Endpoint:** `POST https://pu5n16yie8.execute-api.ap-south-1.amazonaws.com/upload-url`
+
+## Architecture Overview
+```text
+Browser (index.html on S3)
+   │
+   ├── 1. POST /upload-url ──▶ API Gateway (HTTP API) ──▶ Lambda (get-upload-url, Python 3.12)
+   │                                                               │
+   │ ◀── 2. Presigned PUT URL (expires in 5 min) ──────────────────┘
+   │
+   └── 3. PUT <file> ────────▶ Private S3 Bucket (snapvault-uploads-chitti/uploads/)
